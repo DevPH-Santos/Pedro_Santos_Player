@@ -192,6 +192,30 @@
             cursor: pointer;
             transition: var(--transition);
             position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-table tbody tr::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(90deg, var(--nocta-accent), transparent);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 0;
+        }
+
+        .playlist-table tbody tr > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .playlist-table tbody tr.swipe-active::after {
+            opacity: var(--swipe-opacity, 0);
         }
 
         .playlist-table tbody tr::before {
@@ -231,8 +255,62 @@
             background: rgba(124, 58, 237, 0.08);
         }
 
-        .playlist-table tbody tr.swiping {
-            background: rgba(99, 102, 241, 0.15);
+        .playlist-table tbody tr.swipe-active {
+            transition: none !important;
+        }
+
+        .playlist-table tbody tr.swipe-reset {
+            animation: swipeReset 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .playlist-table tbody tr.swipe-added {
+            background: rgba(139, 92, 246, 0.25) !important;
+            animation: swipeSuccess 0.6s ease-out;
+        }
+
+        @keyframes swipeReset {
+            0% {
+                transform: translateX(var(--swipe-distance));
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes swipeSuccess {
+            0% {
+                background: rgba(139, 92, 246, 0.6);
+                transform: translateX(0) scaleX(0.98);
+            }
+            50% {
+                background: rgba(139, 92, 246, 0.4);
+            }
+            100% {
+                background: rgba(139, 92, 246, 0.25);
+                transform: translateX(0) scaleX(1);
+            }
+        }
+
+        @keyframes checkboxPop {
+            0% {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.15);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .queue-checkbox.checked {
+            background: var(--nocta-accent);
+            color: var(--text-primary);
+            animation: checkboxPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         .playlist-table td {
@@ -1162,10 +1240,24 @@
                     }
                 });
 
-                // Touch events para swipe
+                // Touch events para swipe com acompanhamento em tempo real
                 row.addEventListener('touchstart', (e) => {
                     touchStartX = e.touches[0].clientX;
-                    row.classList.add('swiping');
+                    row.classList.add('swipe-active');
+                });
+
+                row.addEventListener('touchmove', (e) => {
+                    if (!touchStartX) return;
+                    const currentX = e.touches[0].clientX;
+                    const diff = currentX - touchStartX;
+
+                    // Só move se for para direita
+                    if (diff > 0) {
+                        const opacity = Math.min(1, diff / 150); // Opacity cresce até 150px
+                        row.style.setProperty('--swipe-opacity', opacity);
+                        row.style.transform = `translateX(${diff}px)`;
+                        row.style.opacity = Math.max(0.6, 1 - (diff / 300));
+                    }
                 });
 
                 row.addEventListener('touchend', (e) => {
@@ -1177,9 +1269,24 @@
                         if (!track.inQueue) {
                             toggleQueueTrack(track.id);
                         }
+                        row.classList.add('swipe-added');
+                        row.style.transform = 'translateX(0)';
+                        row.style.opacity = '1';
+                        row.style.setProperty('--swipe-opacity', '0');
+                        setTimeout(() => {
+                            row.classList.remove('swipe-active', 'swipe-added');
+                        }, 600);
+                    } else {
+                        // Volta à posição original com animação
+                        row.classList.add('swipe-reset');
+                        row.style.setProperty('--swipe-distance', `${diff}px`);
+                        setTimeout(() => {
+                            row.classList.remove('swipe-reset', 'swipe-active');
+                            row.style.transform = '';
+                            row.style.opacity = '';
+                            row.style.setProperty('--swipe-opacity', '0');
+                        }, 400);
                     }
-
-                    row.classList.remove('swiping');
                 });
 
                 playlistBody.appendChild(row);
