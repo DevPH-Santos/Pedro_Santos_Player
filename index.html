@@ -231,6 +231,10 @@
             background: rgba(124, 58, 237, 0.08);
         }
 
+        .playlist-table tbody tr.swiping {
+            background: rgba(99, 102, 241, 0.15);
+        }
+
         .playlist-table td {
             padding: 0.75rem;
             color: var(--text-secondary);
@@ -1053,6 +1057,8 @@
         let currentTrackIndex = 0;
         let isPlaying = false;
         let totalDurationSeconds = 0;
+        let touchStartX = 0; // Para detecção de swipe
+        const SWIPE_THRESHOLD = 50; // Mínimo de pixels para registrar swipe
 
         // Carregar lista de músicas
         async function loadTracks() {
@@ -1094,6 +1100,7 @@
                 const row = document.createElement('tr');
                 row.className = (index === currentTrackIndex ? 'active' : '') + (isInQueue ? ' in-queue' : '');
                 row.setAttribute('tabindex', '0');
+                row.setAttribute('data-track-id', track.id);
 
                 const checkboxCell = document.createElement('td');
                 const checkbox = document.createElement('div');
@@ -1132,20 +1139,47 @@
                 row.appendChild(dateCell);
                 row.appendChild(durationCell);
 
+                // Clique: toca a música independente de estar na fila
                 row.addEventListener('click', () => {
-                    if (isInQueue) {
+                    if (!isInQueue) {
+                        toggleQueueTrack(track.id);
+                    }
+                    currentTrackIndex = index;
+                    loadTrack(index);
+                    play();
+                });
+
+                // Keyboard navigation
+                row.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (!isInQueue) {
+                            toggleQueueTrack(track.id);
+                        }
                         currentTrackIndex = index;
                         loadTrack(index);
                         play();
                     }
                 });
-                row.addEventListener('keypress', (e) => {
-                    if ((e.key === 'Enter' || e.key === ' ') && isInQueue) {
-                        e.preventDefault();
-                        currentTrackIndex = index;
-                        loadTrack(index);
-                        play();
+
+                // Touch events para swipe
+                row.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    row.classList.add('swiping');
+                });
+
+                row.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].clientX;
+                    const diff = touchEndX - touchStartX;
+
+                    // Swipe para direita (adiciona à fila)
+                    if (diff > SWIPE_THRESHOLD) {
+                        if (!track.inQueue) {
+                            toggleQueueTrack(track.id);
+                        }
                     }
+
+                    row.classList.remove('swiping');
                 });
 
                 playlistBody.appendChild(row);
@@ -1211,11 +1245,7 @@
         }
 
         function play() {
-            if (queue.length === 0 || !tracks[currentTrackIndex]?.inQueue) {
-                findNextInQueue();
-                if (queue.length === 0) return;
-                loadTrack(currentTrackIndex);
-            }
+            if (tracks.length === 0) return;
             audio.play();
             isPlaying = true;
             updatePlayButton();
@@ -1252,7 +1282,7 @@
 
         // Event Listeners
         playBtn.addEventListener('click', () => {
-            if (queue.length === 0) return;
+            if (tracks.length === 0) return;
             isPlaying ? pause() : play();
         });
 

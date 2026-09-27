@@ -1,5 +1,20 @@
 [
   {
+    "name": "Agenda o farol",
+    "file": "Acenda o Farol.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Amiga da Minha Mulher",
+    "file": "Amiga da Minha Mulher.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Burguesinha",
+    "file": "Burguesinha.mp3",
+    "album": "Desconhecido"
+  },
+  {
     "name": "Best Part",
     "file": "Daniel Caesar - Best Part (Audio) ft. H.E.R..mp3",
     "album": "Daniel Caesar"
@@ -10,6 +25,16 @@
     "album": "Daniel Caesar"
   },
   {
+    "name": "Orgânico Verão #1 - Dizeres",
+    "file": "Dizeres.mp3",
+    "album": "Lourena e Sant"
+  },
+  {
+    "name": "Eu Amo Você",
+    "file": "Eu Amo Você.mp3",
+    "album": "Desconhecido"
+  },
+  {
     "name": "FLY",
     "file": "FLY.mp3",
     "album": "Desconhecido"
@@ -18,6 +43,36 @@
     "name": "Foi Assim",
     "file": "Foi Assim - Sotam, Rob, Pulim (Letra Completa).mp3",
     "album": "Sotam, Rob, Pulim"
+  },
+  {
+    "name": "For the First Time",
+    "file": "For the First Time.mp3",
+    "album": "Mac deMarco"
+  },
+  {
+    "name": "Freaking Out The Neighborhood",
+    "file": "Freaking Out The Neighborhood.mp3",
+    "album": "Mac deMarco"
+  },
+  {
+    "name": "Coração Radiante",
+    "file": "Grupo Revelação - Coração Radiante.mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "Deixa Acontecer",
+    "file": "Grupo Revelação - Deixa Acontecer (Ao Vivo).mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "Deixa Alagar",
+    "file": "Grupo Revelação - Deixa Alagar.mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "Ó Queiroz",
+    "file": "Grupo Revelação - Ó Queiroz (360º Ao Vivo).mp3",
+    "album": "Grupo Revelação"
   },
   {
     "name": "Love",
@@ -35,14 +90,24 @@
     "album": "Desconhecido"
   },
   {
+    "name": "Mina do Condomínio",
+    "file": "Mina do Condomínio.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "O Descobridor Dos Sete Mares",
+    "file": "O Descobridor Dos Sete Mares.mp3",
+    "album": "Desconhecido"
+  },
+  {
     "name": "O velho e a flor",
     "file": "o velho e a flor – toquinho e vinícius de moraes.mp3",
     "album": "Toquinho e Vinícius de Moraes"
   },
   {
-    "name": "Orgânico Verão #1 - Dizeres",
-    "file": "Dizeres.mp3",
-    "album": "Lourena e Sant"
+    "name": "Quem Não Quer Seu Eu",
+    "file": "Quem Não Quer Sou Eu.mp3",
+    "album": "Desconhecido"
   },
   {
     "name": "Te Amar Demais",
@@ -58,25 +123,5 @@
     "name": "Infrunami",
     "file": "Steve Lacy - Infrunami.mp3",
     "album": "Steve Lacy"
-  },
-  {
-    "name": "Coração Radiante",
-    "file": "Grupo Revelação - Coração Radiante.mp3",
-    "album": "Grupo Revelação"
-  },
-  {
-    "name": "Deixa Acontecer",
-    "file": "Grupo Revelação - Deixa Acontecer (Ao Vivo).mp3",
-    "album": "Grupo Revelação"
-  },
-  {
-    "name": "Freaking out the neighborhood",
-    "file": "Freaking Out The Neighborhood.mp3",
-    "album": "Mac deMarco"
-  },
-  {
-    "name": "For the first time",
-    "file": "For the First Time.mp3",
-    "album": "Mac deMarco"
   }
 ]
