@@ -22,7 +22,11 @@ let currentTrackIndex = 0;
 let isPlaying = false;
 let totalDurationSeconds = 0;
 
-// Carregar lista de músicas
+
+// ======================================================
+// CARREGAR LISTA DE MÚSICAS
+// ======================================================
+
 async function loadTracks() {
     try {
         const response = await fetch('musicas.json');
@@ -36,14 +40,18 @@ async function loadTracks() {
         }));
 
         updateUI();
+
     } catch (error) {
         console.error('Erro ao carregar músicas:', error);
+
         emptyState.style.display = 'flex';
         playlistTable.style.display = 'none';
     }
 }
 
+
 function updateUI() {
+
     if (tracks.length === 0) {
         emptyState.style.display = 'flex';
         playlistTable.style.display = 'none';
@@ -52,71 +60,140 @@ function updateUI() {
 
     emptyState.style.display = 'none';
     playlistTable.style.display = 'table';
+
     trackCount.textContent =
         `${tracks.length} ${tracks.length === 1 ? 'faixa' : 'faixas'}`;
 
     playlistBody.innerHTML = '';
 
     tracks.forEach((track, index) => {
+
         const row = document.createElement('tr');
 
-        row.className = index === currentTrackIndex ? 'active' : '';
+        row.className =
+            index === currentTrackIndex
+                ? 'active'
+                : '';
+
         row.setAttribute('role', 'button');
         row.setAttribute('tabindex', '0');
 
         row.innerHTML = `
             <td>${index + 1}</td>
-            <td class="track-name">${escapeHtml(track.name)}</td>
-            <td class="track-artist">${escapeHtml(track.album)}</td>
-            <td>${new Date().toLocaleDateString('pt-BR')}</td>
-            <td><span id="duration-${index}">--:--</span></td>
+
+            <td class="track-name">
+                ${escapeHtml(track.name)}
+            </td>
+
+            <td class="track-artist">
+                ${escapeHtml(track.album)}
+            </td>
+
+            <td>
+                ${new Date().toLocaleDateString('pt-BR')}
+            </td>
+
+            <td>
+                <span id="duration-${index}">
+                    --:--
+                </span>
+            </td>
         `;
 
+
         row.addEventListener('click', () => {
+
             currentTrackIndex = index;
+
             loadTrack(index);
+
             play();
         });
 
+
         row.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+
+            if (
+                e.key === 'Enter' ||
+                e.key === ' '
+            ) {
+
                 e.preventDefault();
+
                 currentTrackIndex = index;
+
                 loadTrack(index);
+
                 play();
             }
         });
+
 
         playlistBody.appendChild(row);
     });
 }
 
-// Cache de faixas em memória
+
+// ======================================================
+// CACHE DE FAIXAS
+// ======================================================
+
 const blobCache = new Map();
 
+
 async function preloadTrack(index) {
-    if (blobCache.has(index) || !tracks[index]) return;
+
+    if (
+        blobCache.has(index) ||
+        !tracks[index]
+    ) {
+        return;
+    }
 
     try {
-        const res = await fetch(tracks[index].path);
+
+        const res =
+            await fetch(
+                tracks[index].path
+            );
 
         if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
+            throw new Error(
+                `HTTP ${res.status}`
+            );
         }
 
-        const blob = await res.blob();
-        blobCache.set(index, URL.createObjectURL(blob));
+        const blob =
+            await res.blob();
+
+        blobCache.set(
+            index,
+            URL.createObjectURL(blob)
+        );
 
     } catch (err) {
-        console.error('Erro no preload:', err);
+
+        console.error(
+            'Erro no preload:',
+            err
+        );
     }
 }
 
-function preloadAround() {
-    if (tracks.length === 0) return;
 
-    const next = (currentTrackIndex + 1) % tracks.length;
-    const prev = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+function preloadAround() {
+
+    if (tracks.length === 0) {
+        return;
+    }
+
+    const next =
+        (currentTrackIndex + 1) %
+        tracks.length;
+
+    const prev =
+        (currentTrackIndex - 1 + tracks.length) %
+        tracks.length;
 
     const keep = new Set([
         currentTrackIndex,
@@ -124,44 +201,76 @@ function preloadAround() {
         prev
     ]);
 
+
     for (const [i, url] of blobCache) {
+
         if (!keep.has(i)) {
+
             URL.revokeObjectURL(url);
+
             blobCache.delete(i);
         }
     }
+
 
     preloadTrack(next);
     preloadTrack(prev);
 }
 
-function loadTrack(index) {
-    if (tracks.length === 0) return;
 
-    currentTrackIndex = Math.max(
-        0,
-        Math.min(index, tracks.length - 1)
-    );
+// ======================================================
+// CARREGAR FAIXA
+// ======================================================
+
+function loadTrack(index) {
+
+    if (tracks.length === 0) {
+        return;
+    }
+
+    currentTrackIndex =
+        Math.max(
+            0,
+            Math.min(
+                index,
+                tracks.length - 1
+            )
+        );
+
 
     audio.src =
         blobCache.get(currentTrackIndex) ||
         tracks[currentTrackIndex].path;
 
+
     playerTrackName.textContent =
         tracks[currentTrackIndex].name;
+
 
     playerTrackArtist.textContent =
         tracks[currentTrackIndex].album;
 
+
     updateActiveRow();
+
     updateMediaSession();
+
     preloadAround();
 }
 
+
+// ======================================================
+// ATUALIZAR LINHA ATIVA
+// ======================================================
+
 function updateActiveRow() {
+
     document
-        .querySelectorAll('.playlist-table tbody tr')
+        .querySelectorAll(
+            '.playlist-table tbody tr'
+        )
         .forEach((row, index) => {
+
             row.classList.toggle(
                 'active',
                 index === currentTrackIndex
@@ -169,42 +278,83 @@ function updateActiveRow() {
         });
 }
 
+
+// ======================================================
+// PLAY / PAUSE
+// ======================================================
+
 function play() {
-    if (tracks.length === 0) return;
+
+    if (tracks.length === 0) {
+        return;
+    }
+
 
     audio.play().catch(err => {
-        console.error('Erro ao reproduzir:', err);
 
-        if (err.name === 'NotAllowedError') {
+        console.error(
+            'Erro ao reproduzir:',
+            err
+        );
+
+
+        if (
+            err.name ===
+            'NotAllowedError'
+        ) {
+
             playerTrackArtist.textContent =
                 'Toque na tela uma vez para liberar o áudio';
+
             return;
         }
 
+
         audio.addEventListener(
             'canplay',
-            () => audio.play().catch(() => {}),
+            () => {
+
+                audio
+                    .play()
+                    .catch(() => {});
+
+            },
             { once: true }
         );
     });
 }
 
+
 function pause() {
+
     audio.pause();
 }
 
+
+// ======================================================
+// PRÓXIMA / ANTERIOR
+// ======================================================
+
 function nextTrack() {
-    if (tracks.length === 0) return;
+
+    if (tracks.length === 0) {
+        return;
+    }
 
     loadTrack(
-        (currentTrackIndex + 1) % tracks.length
+        (currentTrackIndex + 1) %
+        tracks.length
     );
 
     play();
 }
 
+
 function prevTrack() {
-    if (tracks.length === 0) return;
+
+    if (tracks.length === 0) {
+        return;
+    }
 
     loadTrack(
         (currentTrackIndex - 1 + tracks.length) %
@@ -214,31 +364,67 @@ function prevTrack() {
     play();
 }
 
+
+// ======================================================
+// BOTÃO PLAY
+// ======================================================
+
 function updatePlayButton() {
-    playBtn.textContent = isPlaying ? '⏸' : '▶';
+
+    playBtn.textContent =
+        isPlaying
+            ? '⏸'
+            : '▶';
+
 
     playBtn.setAttribute(
         'title',
-        isPlaying ? 'Pausar' : 'Reproduzir'
+        isPlaying
+            ? 'Pausar'
+            : 'Reproduzir'
     );
 }
 
+
+// ======================================================
+// ESCAPAR HTML
+// ======================================================
+
 function escapeHtml(text) {
-    const div = document.createElement('div');
+
+    const div =
+        document.createElement('div');
+
     div.textContent = text;
+
     return div.innerHTML;
 }
 
+
+// ======================================================
+// DURAÇÃO TOTAL
+// ======================================================
+
 function calculateTotalDuration() {
+
     totalDurationSeconds = 0;
 
+
     document
-        .querySelectorAll('[id^="duration-"]')
+        .querySelectorAll(
+            '[id^="duration-"]'
+        )
         .forEach(el => {
-            const text = el.textContent;
+
+            const text =
+                el.textContent;
+
 
             if (text !== '--:--') {
-                const parts = text.split(':');
+
+                const parts =
+                    text.split(':');
+
 
                 totalDurationSeconds +=
                     parseInt(parts[0]) * 60 +
@@ -246,110 +432,253 @@ function calculateTotalDuration() {
             }
         });
 
+
     totalDuration.textContent =
-        formatTime(totalDurationSeconds);
+        formatTime(
+            totalDurationSeconds
+        );
 }
 
-// Event Listeners
-playBtn.addEventListener('click', () => {
-    if (tracks.length === 0) return;
 
-    isPlaying ? pause() : play();
-});
+// ======================================================
+// EVENT LISTENERS DO PLAYER
+// ======================================================
 
-nextBtn.addEventListener('click', nextTrack);
-prevBtn.addEventListener('click', prevTrack);
+playBtn.addEventListener(
+    'click',
+    () => {
 
-forwardBtn.addEventListener('click', () => {
-    if (tracks.length === 0) return;
+        if (tracks.length === 0) {
+            return;
+        }
 
-    audio.currentTime = Math.min(
-        audio.currentTime + 5,
-        audio.duration
-    );
-});
-
-backBtn.addEventListener('click', () => {
-    if (tracks.length === 0) return;
-
-    audio.currentTime = Math.max(
-        audio.currentTime - 5,
-        0
-    );
-});
-
-audio.addEventListener('timeupdate', () => {
-    const percent =
-        (audio.currentTime / audio.duration) * 100 || 0;
-
-    progress.style.width = percent + '%';
-
-    currentTimeEl.textContent =
-        formatTime(audio.currentTime);
-});
-
-audio.addEventListener('loadedmetadata', () => {
-    durationEl.textContent =
-        formatTime(audio.duration);
-
-    const durationEl2 =
-        document.getElementById(
-            `duration-${currentTrackIndex}`
-        );
-
-    if (durationEl2) {
-        durationEl2.textContent =
-            formatTime(audio.duration);
-
-        calculateTotalDuration();
+        isPlaying
+            ? pause()
+            : play();
     }
-});
+);
 
-progressBar.addEventListener('click', (e) => {
-    if (tracks.length === 0) return;
 
-    const rect =
-        progressBar.getBoundingClientRect();
+nextBtn.addEventListener(
+    'click',
+    nextTrack
+);
 
-    const percent =
-        (e.clientX - rect.left) / rect.width;
 
-    audio.currentTime =
-        percent * audio.duration;
-});
+prevBtn.addEventListener(
+    'click',
+    prevTrack
+);
 
-volumeSlider.addEventListener('input', (e) => {
-    audio.volume = e.target.value / 100;
-});
 
-audio.addEventListener('ended', nextTrack);
+forwardBtn.addEventListener(
+    'click',
+    () => {
 
-// Estado real do player
-audio.addEventListener('play', () => {
-    if (tracks[currentTrackIndex]) {
-        playerTrackArtist.textContent =
-            tracks[currentTrackIndex].album;
+        if (tracks.length === 0) {
+            return;
+        }
+
+        audio.currentTime =
+            Math.min(
+                audio.currentTime + 5,
+                audio.duration
+            );
     }
+);
 
-    isPlaying = true;
-    updatePlayButton();
 
-    if ('mediaSession' in navigator) {
-        navigator.mediaSession.playbackState = 'playing';
+backBtn.addEventListener(
+    'click',
+    () => {
+
+        if (tracks.length === 0) {
+            return;
+        }
+
+        audio.currentTime =
+            Math.max(
+                audio.currentTime - 5,
+                0
+            );
     }
-});
+);
 
-audio.addEventListener('pause', () => {
-    isPlaying = false;
-    updatePlayButton();
 
-    if ('mediaSession' in navigator) {
-        navigator.mediaSession.playbackState = 'paused';
+// ======================================================
+// PROGRESSO
+// ======================================================
+
+audio.addEventListener(
+    'timeupdate',
+    () => {
+
+        const percent =
+            (
+                audio.currentTime /
+                audio.duration
+            ) * 100 || 0;
+
+
+        progress.style.width =
+            percent + '%';
+
+
+        currentTimeEl.textContent =
+            formatTime(
+                audio.currentTime
+            );
     }
-});
+);
 
-// Media Session API
+
+audio.addEventListener(
+    'loadedmetadata',
+    () => {
+
+        durationEl.textContent =
+            formatTime(
+                audio.duration
+            );
+
+
+        const durationEl2 =
+            document.getElementById(
+                `duration-${currentTrackIndex}`
+            );
+
+
+        if (durationEl2) {
+
+            durationEl2.textContent =
+                formatTime(
+                    audio.duration
+                );
+
+            calculateTotalDuration();
+        }
+    }
+);
+
+
+// ======================================================
+// BARRA DE PROGRESSO
+// ======================================================
+
+progressBar.addEventListener(
+    'click',
+    (e) => {
+
+        if (tracks.length === 0) {
+            return;
+        }
+
+
+        const rect =
+            progressBar.getBoundingClientRect();
+
+
+        const percent =
+            (
+                e.clientX -
+                rect.left
+            ) / rect.width;
+
+
+        audio.currentTime =
+            percent *
+            audio.duration;
+    }
+);
+
+
+// ======================================================
+// VOLUME
+// ======================================================
+
+volumeSlider.addEventListener(
+    'input',
+    (e) => {
+
+        audio.volume =
+            e.target.value / 100;
+    }
+);
+
+
+// ======================================================
+// QUANDO A MÚSICA TERMINA
+// ======================================================
+
+audio.addEventListener(
+    'ended',
+    nextTrack
+);
+
+
+// ======================================================
+// ESTADO REAL DO PLAYER
+// ======================================================
+
+audio.addEventListener(
+    'play',
+    () => {
+
+        if (
+            tracks[currentTrackIndex]
+        ) {
+
+            playerTrackArtist.textContent =
+                tracks[currentTrackIndex].album;
+        }
+
+
+        isPlaying = true;
+
+        updatePlayButton();
+
+
+        if (
+            'mediaSession' in navigator
+        ) {
+
+            navigator
+                .mediaSession
+                .playbackState =
+                    'playing';
+        }
+    }
+);
+
+
+audio.addEventListener(
+    'pause',
+    () => {
+
+        isPlaying = false;
+
+        updatePlayButton();
+
+
+        if (
+            'mediaSession' in navigator
+        ) {
+
+            navigator
+                .mediaSession
+                .playbackState =
+                    'paused';
+        }
+    }
+);
+
+
+// ======================================================
+// MEDIA SESSION
+// ======================================================
+
 function updateMediaSession() {
+
     if (
         !('mediaSession' in navigator) ||
         tracks.length === 0
@@ -357,207 +686,388 @@ function updateMediaSession() {
         return;
     }
 
-    const track = tracks[currentTrackIndex];
+
+    const track =
+        tracks[currentTrackIndex];
+
 
     navigator.mediaSession.metadata =
         new MediaMetadata({
-            title: track.name,
-            artist: 'NOCTA',
-            album: track.album,
+
+            title:
+                track.name,
+
+            artist:
+                'NOCTA',
+
+            album:
+                track.album,
+
             artwork: [{
-                src: 'icon.png',
-                sizes: '512x512',
-                type: 'image/png'
+                src:
+                    'icon.png',
+
+                sizes:
+                    '512x512',
+
+                type:
+                    'image/png'
             }]
         });
 }
 
+
 function setupMediaSession() {
-    if (!('mediaSession' in navigator)) return;
 
-    const ms = navigator.mediaSession;
+    if (
+        !('mediaSession' in navigator)
+    ) {
+        return;
+    }
 
-    ms.setActionHandler('play', play);
-    ms.setActionHandler('pause', pause);
-    ms.setActionHandler('previoustrack', prevTrack);
-    ms.setActionHandler('nexttrack', nextTrack);
 
-    ms.setActionHandler('seekbackward', () => {
-        audio.currentTime =
-            Math.max(audio.currentTime - 5, 0);
-    });
+    const ms =
+        navigator.mediaSession;
 
-    ms.setActionHandler('seekforward', () => {
-        audio.currentTime =
-            Math.min(
-                audio.currentTime + 5,
-                audio.duration
-            );
-    });
 
-    ms.setActionHandler('seekto', (d) => {
-        audio.currentTime = d.seekTime;
-    });
+    ms.setActionHandler(
+        'play',
+        play
+    );
+
+
+    ms.setActionHandler(
+        'pause',
+        pause
+    );
+
+
+    ms.setActionHandler(
+        'previoustrack',
+        prevTrack
+    );
+
+
+    ms.setActionHandler(
+        'nexttrack',
+        nextTrack
+    );
+
+
+    ms.setActionHandler(
+        'seekbackward',
+        () => {
+
+            audio.currentTime =
+                Math.max(
+                    audio.currentTime - 5,
+                    0
+                );
+        }
+    );
+
+
+    ms.setActionHandler(
+        'seekforward',
+        () => {
+
+            audio.currentTime =
+                Math.min(
+                    audio.currentTime + 5,
+                    audio.duration
+                );
+        }
+    );
+
+
+    ms.setActionHandler(
+        'seekto',
+        (d) => {
+
+            audio.currentTime =
+                d.seekTime;
+        }
+    );
 }
+
 
 setupMediaSession();
 
+
+// ======================================================
+// FORMATAR TEMPO
+// ======================================================
+
 function formatTime(seconds) {
-    if (!seconds || isNaN(seconds)) {
+
+    if (
+        !seconds ||
+        isNaN(seconds)
+    ) {
         return '0:00';
     }
 
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
+
+    const mins =
+        Math.floor(
+            seconds / 60
+        );
+
+
+    const secs =
+        Math.floor(
+            seconds % 60
+        );
+
 
     return `${mins}:${secs
         .toString()
         .padStart(2, '0')}`;
 }
 
-// Inicializar
+
+// ======================================================
+// INICIALIZAR
+// ======================================================
+
 audio.volume = 0.8;
+
 loadTracks();
 
-// Keyboard Shortcuts
-document.addEventListener('keydown', (e) => {
-    if (tracks.length === 0) return;
-
-    switch (e.key) {
-        case ' ':
-            if (e.target === document.body) {
-                e.preventDefault();
-
-                isPlaying
-                    ? pause()
-                    : play();
-            }
-            break;
-
-        case 'ArrowRight':
-            audio.currentTime =
-                Math.min(
-                    audio.currentTime + 5,
-                    audio.duration
-                );
-            break;
-
-        case 'ArrowLeft':
-            audio.currentTime =
-                Math.max(
-                    audio.currentTime - 5,
-                    0
-                );
-            break;
-
-        case 'n':
-            nextTrack();
-            break;
-
-        case 'p':
-            prevTrack();
-            break;
-    }
-});
-
 
 // ======================================================
-// CONTROLE DE VOZ - VERSÃO ATUALIZADA
+// ATALHOS DO TECLADO
 // ======================================================
 
-// Cria a área de diagnóstico automaticamente
-(function ensureVoiceDebugUI() {
+document.addEventListener(
+    'keydown',
+    (e) => {
 
-    function createVoiceDebugUI() {
-
-        if (document.getElementById('voiceStatus')) {
+        if (tracks.length === 0) {
             return;
         }
 
-        const container =
-            document.createElement('div');
 
-        container.id = 'voiceDebug';
+        switch (e.key) {
 
-        container.setAttribute(
-            'aria-live',
-            'polite'
-        );
+            case ' ':
 
-        container.style.cssText = [
-            'position:fixed',
-            'left:16px',
-            'right:16px',
-            'bottom:16px',
-            'z-index:9999',
-            'padding:12px 14px',
-            'border-radius:10px',
-            'background:rgba(0,0,0,.88)',
-            'color:#fff',
-            'font:14px/1.4 system-ui,sans-serif',
-            'box-shadow:0 4px 18px rgba(0,0,0,.3)'
-        ].join(';');
+                if (
+                    e.target ===
+                    document.body
+                ) {
 
-        container.innerHTML = `
-            <div id="voiceStatus">
-                🎙️ Inicializando controle de voz...
-            </div>
+                    e.preventDefault();
 
-            <div
-                id="voiceTranscript"
-                style="opacity:.75;margin-top:4px"
-            ></div>
-        `;
+                    isPlaying
+                        ? pause()
+                        : play();
+                }
 
-        document.body.appendChild(container);
+                break;
+
+
+            case 'ArrowRight':
+
+                audio.currentTime =
+                    Math.min(
+                        audio.currentTime + 5,
+                        audio.duration
+                    );
+
+                break;
+
+
+            case 'ArrowLeft':
+
+                audio.currentTime =
+                    Math.max(
+                        audio.currentTime - 5,
+                        0
+                    );
+
+                break;
+
+
+            case 'n':
+
+                nextTrack();
+
+                break;
+
+
+            case 'p':
+
+                prevTrack();
+
+                break;
+        }
     }
+);
 
-    if (document.body) {
-        createVoiceDebugUI();
-    } else {
-        document.addEventListener(
-            'DOMContentLoaded',
-            createVoiceDebugUI,
-            { once: true }
-        );
-    }
 
-})();
+// ======================================================
+// CONTROLE DE VOZ
+// ======================================================
+//
+// FUNCIONAMENTO:
+//
+// 1. Clica no botão 🎙️
+// 2. Chrome começa a ouvir
+// 3. Fala "Nocta tocar"
+// 4. Comando é executado
+// 5. MICROFONE PARA
+//
+// Para dar outro comando, clique novamente.
+//
+// Isso impede que o áudio da própria música
+// seja interpretado como comando.
+// ======================================================
 
 
 const micBtn =
     document.getElementById('micBtn');
 
-const voiceStatus =
-    document.getElementById('voiceStatus');
-
-const voiceTranscript =
-    document.getElementById('voiceTranscript');
 
 const SpeechRecognitionAPI =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
+
 let recognition = null;
+
 let voiceEnabled = false;
-let lastCommandAt = 0;
-let gestureRetryDone = false;
-let wakeLock = null;
+
 let recognitionRunning = false;
 
+let lastCommandAt = 0;
 
-// Normaliza texto
+
+// ======================================================
+// ÁREA DE STATUS DA VOZ
+// ======================================================
+//
+// Se o HTML não tiver voiceStatus/voiceTranscript,
+// eles são criados automaticamente.
+// ======================================================
+
+let voiceStatus =
+    document.getElementById(
+        'voiceStatus'
+    );
+
+
+let voiceTranscript =
+    document.getElementById(
+        'voiceTranscript'
+    );
+
+
+function createVoiceDebugUI() {
+
+    if (
+        document.getElementById(
+            'voiceDebug'
+        )
+    ) {
+        return;
+    }
+
+
+    const container =
+        document.createElement('div');
+
+
+    container.id =
+        'voiceDebug';
+
+
+    container.setAttribute(
+        'aria-live',
+        'polite'
+    );
+
+
+    container.style.cssText = [
+        'position:fixed',
+        'left:16px',
+        'right:16px',
+        'bottom:16px',
+        'z-index:9999',
+        'padding:12px 14px',
+        'border-radius:10px',
+        'background:rgba(0,0,0,.88)',
+        'color:#fff',
+        'font:14px/1.4 system-ui,sans-serif',
+        'box-shadow:0 4px 18px rgba(0,0,0,.3)'
+    ].join(';');
+
+
+    container.innerHTML = `
+        <div id="voiceStatus">
+            🎙️ Clique no microfone para falar
+        </div>
+
+        <div
+            id="voiceTranscript"
+            style="opacity:.75;margin-top:4px"
+        ></div>
+    `;
+
+
+    document.body.appendChild(
+        container
+    );
+
+
+    voiceStatus =
+        document.getElementById(
+            'voiceStatus'
+        );
+
+
+    voiceTranscript =
+        document.getElementById(
+            'voiceTranscript'
+        );
+}
+
+
+if (document.body) {
+
+    createVoiceDebugUI();
+
+} else {
+
+    document.addEventListener(
+        'DOMContentLoaded',
+        createVoiceDebugUI,
+        { once: true }
+    );
+}
+
+
+// ======================================================
+// NORMALIZAR TEXTO
+// ======================================================
+
 function normalizeText(text) {
 
     return text
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+        .replace(
+            /[\u0300-\u036f]/g,
+            ''
+        )
         .trim();
 }
 
 
-// Atualiza status visual
+// ======================================================
+// STATUS
+// ======================================================
+
 function updateVoiceStatus(
     message,
     type = ''
@@ -572,11 +1082,14 @@ function updateVoiceStatus(
             `voice-status ${type}`.trim();
     }
 
-    console.log('[voz]', message);
+
+    console.log(
+        '[voz]',
+        message
+    );
 }
 
 
-// Mostra o que o Chrome entendeu
 function showTranscript(text) {
 
     if (voiceTranscript) {
@@ -589,205 +1102,183 @@ function showTranscript(text) {
 }
 
 
-// Processa comandos
+// ======================================================
+// EXECUTAR COMANDO
+// ======================================================
+
 function handleVoiceCommand(raw) {
-    const text = normalizeText(raw);
+
+    const text =
+        normalizeText(raw);
+
 
     showTranscript(raw);
 
-    console.log('[voz] reconhecido:', raw);
 
-    updateVoiceStatus(
-        '🎙️ Ouvi sua voz. Processando...',
-        'heard'
+    console.log(
+        '[voz] reconhecido:',
+        raw
     );
 
-    // Aceita:
+
+    // Aceita variações de "Nocta"
+    //
     // Nocta
     // Nota
     // Nokta
     // Octa
-    const match = text.match(
-        /\b(nocta|nota|nokta|octa)\b\s*(.*)/
-    );
+
+    const match =
+        text.match(
+            /\b(nocta|nota|nokta|octa)\b\s*(.*)/
+        );
+
 
     if (!match) {
+
         updateVoiceStatus(
-            '⚠️ Ouvi, mas não encontrei "Nocta" no comando.',
+            '⚠️ Ouvi sua voz, mas não encontrei "Nocta".',
             'warning'
         );
-        return;
+
+        return false;
     }
 
-    const now = Date.now();
 
-    // Evita executar o mesmo comando duas vezes
-    if (now - lastCommandAt < 1500) {
-        return;
+    const now =
+        Date.now();
+
+
+    // Evita comando duplicado
+
+    if (
+        now - lastCommandAt <
+        1500
+    ) {
+        return false;
     }
 
-    const command = match[2];
 
-    // PRÓXIMA MÚSICA
-    if (/\b(pular|proxima|proximo|avancar)\b/.test(command)) {
+    const command =
+        match[2];
+
+
+    // ==================================================
+    // PRÓXIMA
+    // ==================================================
+
+    if (
+        /\b(pular|proxima|proximo|avancar)\b/
+            .test(command)
+    ) {
+
         updateVoiceStatus(
             '▶️ Comando: próxima música',
             'success'
         );
 
+
+        lastCommandAt =
+            now;
+
+
         nextTrack();
+
+        return true;
     }
 
-    // MÚSICA ANTERIOR
-    else if (/\b(voltar|anterior)\b/.test(command)) {
+
+    // ==================================================
+    // ANTERIOR
+    // ==================================================
+
+    if (
+        /\b(voltar|anterior)\b/
+            .test(command)
+    ) {
+
         updateVoiceStatus(
             '⏮️ Comando: música anterior',
             'success'
         );
 
+
+        lastCommandAt =
+            now;
+
+
         prevTrack();
+
+        return true;
     }
 
+
+    // ==================================================
     // PAUSAR
-    else if (/\b(pausar|pause|parar|pare)\b/.test(command)) {
+    // ==================================================
+
+    if (
+        /\b(pausar|pause|parar|pare)\b/
+            .test(command)
+    ) {
+
         updateVoiceStatus(
             '⏸️ Comando: pausar',
             'success'
         );
 
+
+        lastCommandAt =
+            now;
+
+
         pause();
+
+        return true;
     }
 
+
+    // ==================================================
     // TOCAR
-    else if (/\b(tocar|toca|play|continuar|retomar)\b/.test(command)) {
+    // ==================================================
+
+    if (
+        /\b(tocar|toca|play|continuar|retomar)\b/
+            .test(command)
+    ) {
+
         updateVoiceStatus(
             '▶️ Comando: tocar',
             'success'
         );
 
+
+        lastCommandAt =
+            now;
+
+
         play();
-    }
 
-    // COMANDO NÃO RECONHECIDO
-    else {
-        updateVoiceStatus(
-            `⚠️ Ouvi "${raw}", mas não reconheci o comando.`,
-            'warning'
-        );
-
-        return;
-    }
-
-    lastCommandAt = now;
-}
-
-
-// ======================================================
-// WAKE LOCK
-// ======================================================
-
-async function requestWakeLock() {
-
-    if (
-        !('wakeLock' in navigator) ||
-        wakeLock
-    ) {
-        return;
-    }
-
-    try {
-
-        wakeLock =
-            await navigator.wakeLock.request(
-                'screen'
-            );
-
-        wakeLock.addEventListener(
-            'release',
-            () => {
-                wakeLock = null;
-            }
-        );
-
-    } catch (err) {
-
-        console.warn(
-            '[wakeLock]',
-            err
-        );
-    }
-}
-
-
-function releaseWakeLock() {
-
-    if (wakeLock) {
-        wakeLock.release();
-    }
-
-    wakeLock = null;
-}
-
-
-// Se voltar para a página,
-// tenta ativar novamente
-document.addEventListener(
-    'visibilitychange',
-    () => {
-
-        if (
-            document.visibilityState ===
-                'visible' &&
-            voiceEnabled
-        ) {
-
-            requestWakeLock();
-            startRecognition();
-        }
-    }
-);
-
-
-// ======================================================
-// TENTATIVA APÓS CLIQUE
-// ======================================================
-
-function armGestureRetry() {
-
-    if (gestureRetryDone) {
-        return;
+        return true;
     }
 
 
-    const retry = () => {
+    // ==================================================
+    // NÃO RECONHECIDO
+    // ==================================================
 
-        gestureRetryDone = true;
-
-        updateVoiceStatus(
-            '🔄 Tentando ativar o microfone...',
-            'loading'
-        );
-
-        setVoiceEnabled(true);
-    };
-
-
-    document.addEventListener(
-        'pointerdown',
-        retry,
-        { once: true }
+    updateVoiceStatus(
+        `⚠️ Ouvi "${raw}", mas não reconheci o comando.`,
+        'warning'
     );
 
-    document.addEventListener(
-        'keydown',
-        retry,
-        { once: true }
-    );
+
+    return false;
 }
 
 
 // ======================================================
-// CONFIGURA RECONHECIMENTO
+// CONFIGURAR RECONHECIMENTO
 // ======================================================
 
 function setupRecognition() {
@@ -800,8 +1291,16 @@ function setupRecognition() {
         'pt-BR';
 
 
+    // IMPORTANTE:
+    //
+    // false = ouve UM comando e termina.
+    //
+    // Não usamos continuous=true porque
+    // queremos impedir que a música seja
+    // captada pelo microfone.
+
     recognition.continuous =
-        true;
+        false;
 
 
     recognition.interimResults =
@@ -812,177 +1311,284 @@ function setupRecognition() {
         3;
 
 
-    // Reconhecimento começou
-    recognition.onstart = () => {
+    // ==================================================
+    // COMEÇOU A OUVIR
+    // ==================================================
 
-        recognitionRunning = true;
+    recognition.onstart =
+        () => {
 
-        updateVoiceStatus(
-            '🎙️ Ouvindo... diga "Nocta" + o comando',
-            'listening'
-        );
-    };
+            recognitionRunning =
+                true;
 
-
-    // Microfone começou
-    recognition.onaudiostart = () => {
-
-        updateVoiceStatus(
-            '🎙️ Microfone ativo — pode falar',
-            'listening'
-        );
-    };
-
-
-    // Detectou fala
-    recognition.onspeechstart = () => {
-
-        updateVoiceStatus(
-            '👂 Detectei sua voz...',
-            'speaking'
-        );
-    };
-
-
-    // Resultado
-    recognition.onresult = (e) => {
-
-        for (
-            let i = e.resultIndex;
-            i < e.results.length;
-            i++
-        ) {
-
-            if (
-                e.results[i].isFinal
-            ) {
-
-                const transcript =
-                    e.results[i][0].transcript;
-
-                handleVoiceCommand(
-                    transcript
-                );
-            }
-        }
-    };
-
-
-    // Erro
-    recognition.onerror = (e) => {
-
-        recognitionRunning = false;
-
-        console.warn(
-            '[voz] erro:',
-            e.error
-        );
-
-
-        // PERMISSÃO NEGADA
-        if (
-            e.error === 'not-allowed' ||
-            e.error ===
-                'service-not-allowed'
-        ) {
 
             updateVoiceStatus(
-                '🚫 Microfone bloqueado. Permita o microfone nas configurações do Chrome.',
+                '🎙️ Ouvindo... fale "Nocta" + comando',
+                'listening'
+            );
+        };
+
+
+    // ==================================================
+    // DETECTOU ÁUDIO
+    // ==================================================
+
+    recognition.onaudiostart =
+        () => {
+
+            updateVoiceStatus(
+                '🎙️ Microfone ativo — pode falar',
+                'listening'
+            );
+        };
+
+
+    // ==================================================
+    // DETECTOU FALA
+    // ==================================================
+
+    recognition.onspeechstart =
+        () => {
+
+            updateVoiceStatus(
+                '👂 Detectei sua voz...',
+                'speaking'
+            );
+        };
+
+
+    // ==================================================
+    // RESULTADO
+    // ==================================================
+
+    recognition.onresult =
+        (event) => {
+
+            for (
+                let i =
+                    event.resultIndex;
+
+                i <
+                    event.results.length;
+
+                i++
+            ) {
+
+                if (
+                    event.results[i]
+                        .isFinal
+                ) {
+
+                    const transcript =
+                        event.results[i][0]
+                            .transcript;
+
+
+                    const executed =
+                        handleVoiceCommand(
+                            transcript
+                        );
+
+
+                    // Depois que houver um
+                    // resultado final, para
+                    // imediatamente.
+
+                    if (executed) {
+
+                        setTimeout(
+                            () => {
+
+                                setVoiceEnabled(
+                                    false
+                                );
+
+                            },
+                            150
+                        );
+
+                    } else {
+
+                        setTimeout(
+                            () => {
+
+                                stopRecognition();
+
+                                updateMicUI(
+                                    false
+                                );
+
+                            },
+                            150
+                        );
+                    }
+
+
+                    return;
+                }
+            }
+        };
+
+
+    // ==================================================
+    // ERROS
+    // ==================================================
+
+    recognition.onerror =
+        (event) => {
+
+            recognitionRunning =
+                false;
+
+
+            console.warn(
+                '[voz] erro:',
+                event.error
+            );
+
+
+            // Permissão negada
+
+            if (
+                event.error ===
+                    'not-allowed' ||
+
+                event.error ===
+                    'service-not-allowed'
+            ) {
+
+                updateVoiceStatus(
+                    '🚫 Microfone bloqueado. Permita o microfone no Chrome.',
+                    'error'
+                );
+
+
+                voiceEnabled =
+                    false;
+
+
+                updateMicUI(
+                    false
+                );
+
+
+                return;
+            }
+
+
+            // Nenhum microfone
+
+            if (
+                event.error ===
+                'audio-capture'
+            ) {
+
+                updateVoiceStatus(
+                    '🚫 O Chrome não encontrou um microfone disponível.',
+                    'error'
+                );
+
+
+                updateMicUI(
+                    false
+                );
+
+
+                return;
+            }
+
+
+            // Nenhuma fala
+
+            if (
+                event.error ===
+                'no-speech'
+            ) {
+
+                updateVoiceStatus(
+                    '⚠️ Não detectei nenhuma fala.',
+                    'warning'
+                );
+
+
+                voiceEnabled =
+                    false;
+
+
+                updateMicUI(
+                    false
+                );
+
+
+                return;
+            }
+
+
+            // Usuário interrompeu
+
+            if (
+                event.error ===
+                'aborted'
+            ) {
+
+                return;
+            }
+
+
+            updateVoiceStatus(
+                `⚠️ Erro do reconhecimento: ${event.error}`,
                 'error'
             );
 
 
-            if (!gestureRetryDone) {
+            updateMicUI(
+                false
+            );
+        };
 
-                armGestureRetry();
+
+    // ==================================================
+    // RECONHECIMENTO TERMINOU
+    // ==================================================
+
+    recognition.onend =
+        () => {
+
+            recognitionRunning =
+                false;
+
+
+            if (
+                !voiceEnabled
+            ) {
+
+                updateVoiceStatus(
+                    '🎙️ Clique no microfone para falar'
+                );
 
             } else {
 
-                setVoiceEnabled(false);
+                // Não reinicia automaticamente.
+                //
+                // Isso é proposital:
+                // queremos UM comando por vez.
 
-                alert(
-                    'Permita o acesso ao microfone nas configurações do Chrome para usar comandos de voz.'
+                updateVoiceStatus(
+                    '🎙️ Pronto para outro comando'
                 );
             }
-
-            return;
-        }
-
-
-        // Microfone inexistente
-        if (
-            e.error ===
-            'audio-capture'
-        ) {
-
-            updateVoiceStatus(
-                '🚫 O Chrome não encontrou um microfone disponível.',
-                'error'
-            );
-
-            return;
-        }
-
-
-        // Nenhuma fala detectada
-        if (
-            e.error ===
-            'no-speech'
-        ) {
-
-            updateVoiceStatus(
-                '🎙️ Não detectei fala. Continuo ouvindo...',
-                'listening'
-            );
-
-            return;
-        }
-
-
-        updateVoiceStatus(
-            `⚠️ Erro do reconhecimento: ${e.error}`,
-            'error'
-        );
-    };
-
-
-    // Reconhecimento terminou
-    recognition.onend = () => {
-
-        recognitionRunning = false;
-
-
-        if (voiceEnabled) {
-
-            updateVoiceStatus(
-                '🔄 Reconhecimento reiniciando...',
-                'loading'
-            );
-
-            setTimeout(
-                startRecognition,
-                300
-            );
-
-        } else {
-
-            updateVoiceStatus(
-                '🎙️ Controle de voz desligado'
-            );
-        }
-    };
+        };
 }
 
 
 // ======================================================
-// INICIA RECONHECIMENTO
+// INICIAR RECONHECIMENTO
 // ======================================================
 
 function startRecognition() {
 
     if (
         !recognition ||
-        !voiceEnabled ||
         recognitionRunning
     ) {
         return;
@@ -993,19 +1599,47 @@ function startRecognition() {
 
         recognition.start();
 
-    } catch (err) {
+    } catch (error) {
 
-        // Já estava rodando
         console.warn(
-            '[voz] start:',
-            err
+            '[voz] Não foi possível iniciar:',
+            error
         );
     }
 }
 
 
 // ======================================================
-// INTERFACE DO MICROFONE
+// PARAR RECONHECIMENTO
+// ======================================================
+
+function stopRecognition() {
+
+    if (!recognition) {
+        return;
+    }
+
+
+    try {
+
+        recognition.stop();
+
+    } catch (error) {
+
+        console.warn(
+            '[voz] Não foi possível parar:',
+            error
+        );
+    }
+
+
+    recognitionRunning =
+        false;
+}
+
+
+// ======================================================
+// ATUALIZAR BOTÃO DO MICROFONE
 // ======================================================
 
 function updateMicUI(enabled) {
@@ -1014,90 +1648,102 @@ function updateMicUI(enabled) {
         enabled;
 
 
-    if (micBtn) {
-
-        micBtn.classList.toggle(
-            'listening',
-            enabled
-        );
-
-        micBtn.setAttribute(
-            'aria-pressed',
-            String(enabled)
-        );
-
-        micBtn.title =
-            enabled
-                ? 'Comandos de voz ativos (toque para desativar)'
-                : 'Ativar comandos de voz';
+    if (!micBtn) {
+        return;
     }
 
 
-    if (!enabled) {
+    micBtn.classList.toggle(
+        'listening',
+        enabled
+    );
 
-        updateVoiceStatus(
-            '🎙️ Controle de voz desligado'
-        );
-    }
+
+    micBtn.setAttribute(
+        'aria-pressed',
+        String(enabled)
+    );
+
+
+    micBtn.title =
+        enabled
+            ? 'Ouvindo comando...'
+            : 'Clique para falar';
 }
 
 
 // ======================================================
-// LIGA / DESLIGA VOZ
+// LIGAR / DESLIGAR
 // ======================================================
 
-function setVoiceEnabled(enabled) {
+function setVoiceEnabled(
+    enabled
+) {
 
-    updateMicUI(enabled);
-
-
-    localStorage.setItem(
-        'noctaVoice',
+    updateMicUI(
         enabled
-            ? 'on'
-            : 'off'
     );
 
 
     if (enabled) {
 
-        gestureRetryDone =
-            false;
-
-
         updateVoiceStatus(
-            '🔐 Solicitando acesso ao microfone...',
+            '🔐 Ativando microfone...',
             'loading'
         );
 
 
         startRecognition();
 
-        requestWakeLock();
-
     } else {
 
-        if (recognition) {
-
-            try {
-                recognition.stop();
-            } catch (err) {}
-        }
+        stopRecognition();
 
 
-        recognitionRunning =
-            false;
-
-        releaseWakeLock();
+        updateVoiceStatus(
+            '🎙️ Clique no microfone para falar'
+        );
     }
 }
 
 
 // ======================================================
-// INICIALIZAÇÃO
+// BOTÃO DO MICROFONE
 // ======================================================
 
-if (SpeechRecognitionAPI) {
+function toggleVoice() {
+
+    // Se já estiver ouvindo,
+    // para.
+
+    if (
+        recognitionRunning
+    ) {
+
+        setVoiceEnabled(
+            false
+        );
+
+        return;
+    }
+
+
+    // Começa uma nova sessão
+    // de UM comando.
+
+    setVoiceEnabled(
+        true
+    );
+}
+
+
+// ======================================================
+// INICIALIZAÇÃO DA VOZ
+// ======================================================
+
+if (
+    SpeechRecognitionAPI
+) {
 
     setupRecognition();
 
@@ -1106,40 +1752,39 @@ if (SpeechRecognitionAPI) {
 
         micBtn.addEventListener(
             'click',
-            () => {
-
-                setVoiceEnabled(
-                    !voiceEnabled
-                );
-            }
+            toggleVoice
         );
     }
 
 
-    // Ligado por padrão
-    if (
-        localStorage.getItem(
-            'noctaVoice'
-        ) !== 'off'
-    ) {
+    // NÃO inicia automaticamente.
+    //
+    // O usuário precisa clicar no
+    // botão do microfone.
+    //
+    // Isso também ajuda o Chrome
+    // a liberar a permissão.
 
-        updateMicUI(true);
+    updateMicUI(
+        false
+    );
 
-        startRecognition();
 
-        requestWakeLock();
-    }
+    updateVoiceStatus(
+        '🎙️ Clique no microfone para falar'
+    );
 
 } else {
 
     if (micBtn) {
+
         micBtn.style.display =
             'none';
     }
 
 
     updateVoiceStatus(
-        '❌ Seu navegador não oferece suporte ao reconhecimento de voz. Use uma versão recente do Chrome.',
+        '❌ Seu navegador não suporta reconhecimento de voz.',
         'error'
     );
 }
