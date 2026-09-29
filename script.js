@@ -82,14 +82,48 @@ function updateUI() {
     });
 }
 
+// Cache de faixas em memória (blob) para trocar de música sem depender de rede
+const blobCache = new Map();
+
+async function preloadTrack(index) {
+    if (blobCache.has(index) || !tracks[index]) return;
+    try {
+        const res = await fetch(tracks[index].path);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        blobCache.set(index, URL.createObjectURL(blob));
+    } catch (err) {
+        console.error('Erro no preload:', err);
+    }
+}
+
+function preloadAround() {
+    if (tracks.length === 0) return;
+    const next = (currentTrackIndex + 1) % tracks.length;
+    const prev = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+    const keep = new Set([currentTrackIndex, next, prev]);
+
+    // libera memória do que não é mais necessário
+    for (const [i, url] of blobCache) {
+        if (!keep.has(i)) {
+            URL.revokeObjectURL(url);
+            blobCache.delete(i);
+        }
+    }
+
+    preloadTrack(next);
+    preloadTrack(prev);
+}
+
 function loadTrack(index) {
     if (tracks.length === 0) return;
     currentTrackIndex = Math.max(0, Math.min(index, tracks.length - 1));
-    audio.src = tracks[currentTrackIndex].path;
+    audio.src = blobCache.get(currentTrackIndex) || tracks[currentTrackIndex].path;
     playerTrackName.textContent = tracks[currentTrackIndex].name;
     playerTrackArtist.textContent = tracks[currentTrackIndex].album;
     updateActiveRow();
     updateMediaSession();
+    preloadAround();
 }
 
 function updateActiveRow() {
@@ -100,7 +134,10 @@ function updateActiveRow() {
 
 function play() {
     if (tracks.length === 0) return;
-    audio.play().catch(err => console.error('Erro ao reproduzir:', err));
+    audio.play().catch(err => {
+        console.error('Erro ao reproduzir:', err);
+        audio.addEventListener('canplay', () => audio.play().catch(() => {}), { once: true });
+    });
 }
 
 function pause() {
