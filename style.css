@@ -109,37 +109,6 @@ body {
     padding: 0 2rem;
 }
 
-.playlist-controls {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    padding: 1rem 2rem 0;
-    margin-bottom: 1rem;
-}
-
-.queue-btn {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-secondary);
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: var(--transition);
-}
-
-.queue-btn:hover {
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--nocta-accent-soft);
-    border-color: var(--nocta-accent);
-}
-
-.queue-info {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-left: auto;
-}
-
 .playlist-table {
     width: 100%;
     border-collapse: collapse;
@@ -167,7 +136,6 @@ body {
 
 .playlist-table th:first-child {
     width: 3rem;
-    text-align: center;
 }
 
 .playlist-table th:nth-child(5),
@@ -181,30 +149,6 @@ body {
     cursor: pointer;
     transition: var(--transition);
     position: relative;
-    overflow: hidden;
-}
-
-.playlist-table tbody tr::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    background: linear-gradient(90deg, var(--nocta-accent), transparent);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 0;
-}
-
-.playlist-table tbody tr > * {
-    position: relative;
-    z-index: 1;
-}
-
-.playlist-table tbody tr.swipe-active::after {
-    opacity: var(--swipe-opacity, 0);
 }
 
 .playlist-table tbody tr::before {
@@ -240,68 +184,6 @@ body {
     font-weight: 500;
 }
 
-.playlist-table tbody tr.in-queue {
-    background: rgba(124, 58, 237, 0.08);
-}
-
-.playlist-table tbody tr.swipe-active {
-    transition: none !important;
-}
-
-.playlist-table tbody tr.swipe-reset {
-    animation: swipeReset 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.playlist-table tbody tr.swipe-added {
-    background: rgba(139, 92, 246, 0.25) !important;
-    animation: swipeSuccess 0.6s ease-out;
-}
-
-@keyframes swipeReset {
-    0% {
-        transform: translateX(var(--swipe-distance));
-        opacity: 0.7;
-    }
-    100% {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
-
-@keyframes swipeSuccess {
-    0% {
-        background: rgba(139, 92, 246, 0.6);
-        transform: translateX(0) scaleX(0.98);
-    }
-    50% {
-        background: rgba(139, 92, 246, 0.4);
-    }
-    100% {
-        background: rgba(139, 92, 246, 0.25);
-        transform: translateX(0) scaleX(1);
-    }
-}
-
-@keyframes checkboxPop {
-    0% {
-        transform: scale(0.6);
-        opacity: 0;
-    }
-    60% {
-        transform: scale(1.15);
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-.queue-checkbox.checked {
-    background: var(--nocta-accent);
-    color: var(--text-primary);
-    animation: checkboxPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
 .playlist-table td {
     padding: 0.75rem;
     color: var(--text-secondary);
@@ -316,31 +198,6 @@ body {
     color: var(--text-secondary);
     font-weight: 600;
     width: 3rem;
-    cursor: pointer;
-}
-
-.queue-checkbox {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--nocta-accent);
-    border-radius: 4px;
-    background: transparent;
-    color: var(--nocta-accent);
-    cursor: pointer;
-    font-weight: bold;
-    transition: var(--transition);
-}
-
-.queue-checkbox:hover {
-    background: rgba(139, 92, 246, 0.2);
-}
-
-.queue-checkbox.checked {
-    background: var(--nocta-accent);
-    color: var(--text-primary);
 }
 
 .track-name {
@@ -354,8 +211,8 @@ body {
     color: var(--text-secondary) !important;
 }
 
-.playlist-table td:nth-child(5),
-.playlist-table td:nth-child(6) {
+.playlist-table td:nth-child(4),
+.playlist-table td:nth-child(5) {
     text-align: right;
 }
 
@@ -377,6 +234,7 @@ body {
 }
 
 @keyframes float {
+
     0%,
     100% {
         transform: translateY(0);
@@ -432,6 +290,7 @@ body {
     gap: 1rem;
 }
 
+/* Player Progress Bar */
 .player-progress-section {
     display: flex;
     align-items: center;
@@ -469,6 +328,7 @@ body {
     font-family: 'Monaco', 'Courier New', monospace;
 }
 
+/* Player Main Row */
 .player-main {
     display: flex;
     align-items: center;
@@ -693,6 +553,8 @@ body {
     margin: 0 0.5rem;
 }
 
+
+/* NOCTA BRAND */
 .brand-lockup {
     display: flex;
     align-items: center;
@@ -805,10 +667,6 @@ body {
         padding: 0 1rem;
     }
 
-    .playlist-controls {
-        padding: 1rem;
-    }
-
     .player {
         padding: 1rem;
     }
@@ -844,13 +702,13 @@ body {
         order: 4;
     }
 
-    .playlist-table th:nth-child(5),
-    .playlist-table th:nth-child(6) {
+    .playlist-table th:nth-child(4),
+    .playlist-table th:nth-child(5) {
         display: none;
     }
 
-    .playlist-table td:nth-child(5),
-    .playlist-table td:nth-child(6) {
+    .playlist-table td:nth-child(4),
+    .playlist-table td:nth-child(5) {
         display: none;
     }
 
@@ -892,20 +750,6 @@ body {
 
     .playlist-container {
         padding: 0;
-    }
-
-    .playlist-controls {
-        padding: 1rem 0.5rem;
-        gap: 0.5rem;
-    }
-
-    .queue-btn {
-        padding: 0.4rem 0.8rem;
-        font-size: 0.75rem;
-    }
-
-    .queue-info {
-        font-size: 0.75rem;
     }
 
     .playlist-table th,
@@ -977,6 +821,7 @@ body {
     }
 }
 
+/* Keyboard Focus */
 .control-btn:focus-visible,
 .playlist-table tbody tr:focus-visible,
 .footer-link:focus-visible {
