@@ -136,6 +136,11 @@ function play() {
     if (tracks.length === 0) return;
     audio.play().catch(err => {
         console.error('Erro ao reproduzir:', err);
+        if (err.name === 'NotAllowedError') {
+            // O Chrome exige um toque na página antes de liberar o áudio
+            playerTrackArtist.textContent = 'Toque na tela uma vez para liberar o áudio';
+            return;
+        }
         audio.addEventListener('canplay', () => audio.play().catch(() => {}), { once: true });
     });
 }
@@ -229,6 +234,7 @@ audio.addEventListener('ended', nextTrack);
 
 // Estado real do player (também reflete os controles da tela bloqueada)
 audio.addEventListener('play', () => {
+    if (tracks[currentTrackIndex]) playerTrackArtist.textContent = tracks[currentTrackIndex].album;
     isPlaying = true;
     updatePlayButton();
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
@@ -306,3 +312,152 @@ document.addEventListener('keydown', (e) => {
             break;
     }
 });
+
+
+// ===== Comandos de voz: "nocta pular / voltar / pausar / tocar" =====
+const micBtn = document.getElementById('micBtn');
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+let voiceEnabled = false;
+let lastCommandAt = 0;
+let gestureRetryDone = false;
+let wakeLock = null;
+
+function normalizeText(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function handleVoiceCommand(raw) {
+    const text = normalizeText(raw);
+    console.log('[voz]', text);
+
+    // O reconhecimento às vezes ouve "nocta" como "nota", "nokta" ou "octa"
+    const match = text.match(/\b(nocta|nota|nokta|octa)\b\s*(.*)/);
+    if (!match) return;
+
+    const now = Date.now();
+    if (now - lastCommandAt < 1500) return; // evita executar 2x o mesmo comando
+    const command = match[2];
+
+    if (/\b(pular|proxima|proximo|avancar)\b/.test(command)) {
+        nextTrack();
+    } else if (/\b(voltar|anterior)\b/.test(command)) {
+        prevTrack();
+    } else if (/\b(pausar|pause|parar|pare)\b/.test(command)) {
+        pause();
+    } else if (/\b(tocar|toca|play|continuar|retomar)\b/.test(command)) {
+        play();
+    } else {
+        return;
+    }
+    lastCommandAt = now;
+}
+
+// Mantém a tela ligada enquanto o modo de voz está ativo (o Chrome
+// não reconhece voz com a tela bloqueada)
+async function requestWakeLock() {
+    if (!('wakeLock' in navigator) || wakeLock) return;
+    try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (err) {
+        console.warn('[wakeLock]', err);
+    }
+}
+
+function releaseWakeLock() {
+    if (wakeLock) wakeLock.release();
+    wakeLock = null;
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && voiceEnabled) {
+        requestWakeLock();
+        startRecognition();
+    }
+});
+
+// Se o Chrome exigir um gesto para liberar o microfone, tenta de novo no primeiro toque
+function armGestureRetry() {
+    const retry = () => {
+        gestureRetryDone = true;
+        setVoiceEnabled(true);
+    };
+    document.addEventListener('pointerdown', retry, { once: true });
+    document.addEventListener('keydown', retry, { once: true });
+}
+
+function setupRecognition() {
+    recognition = new SpeechRecognitionAPI();
+    recognition.lang = 'pt-BR';
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) {
+                handleVoiceCommand(e.results[i][0].transcript);
+            }
+        }
+    };
+
+    recognition.onerror = (e) => {
+        console.warn('[voz] erro:', e.error);
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+            updateMicUI(false);
+            if (!gestureRetryDone) {
+                armGestureRetry();
+            } else {
+                setVoiceEnabled(false);
+                alert('Permita o acesso ao microfone para usar comandos de voz.');
+            }
+        }
+    };
+
+    // O Chrome encerra o reconhecimento sozinho de tempos em tempos: reinicia
+    recognition.onend = () => {
+        if (voiceEnabled) setTimeout(startRecognition, 300);
+    };
+}
+
+function startRecognition() {
+    try {
+        recognition.start();
+    } catch (err) {
+        // já estava rodando
+    }
+}
+
+function updateMicUI(enabled) {
+    voiceEnabled = enabled;
+    micBtn.classList.toggle('listening', enabled);
+    micBtn.setAttribute('aria-pressed', String(enabled));
+    micBtn.title = enabled ? 'Comandos de voz ativos (toque para desativar)' : 'Ativar comandos de voz';
+}
+
+function setVoiceEnabled(enabled) {
+    updateMicUI(enabled);
+    localStorage.setItem('noctaVoice', enabled ? 'on' : 'off');
+    if (enabled) {
+        startRecognition();
+        requestWakeLock();
+    } else {
+        if (recognition) recognition.stop();
+        releaseWakeLock();
+    }
+}
+
+if (SpeechRecognitionAPI) {
+    setupRecognition();
+    micBtn.addEventListener('click', () => setVoiceEnabled(!voiceEnabled));
+
+    // Ligado por padrão; só fica desligado se você desativar pelo botão
+    if (localStorage.getItem('noctaVoice') !== 'off') {
+        updateMicUI(true);
+        startRecognition();
+        requestWakeLock();
+    }
+} else {
+    micBtn.style.display = 'none'; // navegador sem suporte
+}
