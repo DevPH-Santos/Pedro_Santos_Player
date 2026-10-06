@@ -7,7 +7,8 @@
     <meta name="theme-color" content="#09090b">
     <meta name="description" content="NOCTA — sua experiência musical no ritmo da noite">
     <link rel="shortcut icon" href="icon.png" type="image/x-png">
-    <title>NOCTA — Music Experience</title>
+    <title>NOCTA</title>
+    
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,7 +21,6 @@
                         <div class="brand-mark" aria-hidden="true">N</div>
                         <div>
                             <h1>NOCTA</h1>
-                            <p>Music experience</p>
                         </div>
                     </div>
                 </div>
@@ -42,9 +42,14 @@
             </div>
 
             <div class="playlist-container">
+                <div class="playlist-controls">
+                    <button class="queue-btn" id="clearQueueBtn">Limpar fila</button>
+                    <span class="queue-info" id="queueInfo"></span>
+                </div>
                 <table id="playlistTable" class="playlist-table" style="display: none;">
                     <thead>
                         <tr>
+                            <th>✓</th>
                             <th>#</th>
                             <th>Título</th>
                             <th>Álbum</th>
@@ -61,17 +66,10 @@
             <div class="footer-content">
                 <div class="footer-title">NOCTA</div>
                 <div class="footer-text">
-                    Uma experiência musical minimalista, imersiva e feita para a noite.
-                </div>
-                <div class="footer-links">
-                    <a href="#" class="footer-link">Sobre</a>
-                    <a href="#" class="footer-link">Repositório</a>
-                    <a href="#" class="footer-link">Contato</a>
+                    <span>Pedro Santos's</span>
                 </div>
                 <div class="footer-meta">
                     <span>© 2026 NOCTA</span>
-                    <span>•</span>
-                    <span>HTML5 + CSS3 + JavaScript</span>
                 </div>
             </div>
         </div>
