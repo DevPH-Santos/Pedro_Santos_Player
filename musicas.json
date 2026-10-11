@@ -123,5 +123,45 @@
     "name": "Infrunami",
     "file": "Steve Lacy - Infrunami.mp3",
     "album": "Steve Lacy"
+  },
+  {
+    "name": "505",
+    "file": "505.mp3",
+    "album": "Artic Monkeys"
+  },
+  {
+    "name": "Beanie",
+    "file": "Beanie.mp3",
+    "album": "Chezile"
+  },
+  {
+    "name": "Chamber Of Reflection",
+    "file": "Chamber Of Reflection.mp3",
+    "album": "Mac deMarco"
+  },
+  {
+    "name": "Dancing in my room",
+    "file": "Dancing in my room.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Don´t stop me now",
+    "file": "Don´t stop me now.mp3",
+    "album": "Queen"
+  },
+  {
+    "name": "One",
+    "file": "One.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Untitled - Restless",
+    "file": "Untitled - Restless.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Who's Lovin' You",
+    "file": "Who's Lovin' You.mp3",
+    "album": "Desconhecido"
   }
 ]
