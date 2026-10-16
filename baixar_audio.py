@@ -43,9 +43,16 @@ def carregar_musicas_json():
 
 
 def salvar_musicas_json(musicas):
-    """Salva o catálogo de músicas no JSON."""
+    """Salva o catálogo de músicas no JSON, em ordem alfabética."""
+    musicas_ordenadas = sorted(
+        musicas,
+        key=lambda musica: musica.get("name", "").casefold()
+        if isinstance(musica, dict)
+        else "",
+    )
+
     with ARQUIVO_JSON.open("w", encoding="utf-8") as arquivo:
-        json.dump(musicas, arquivo, ensure_ascii=False, indent=2)
+        json.dump(musicas_ordenadas, arquivo, ensure_ascii=False, indent=2)
 
 
 def obter_metadados(caminho):
@@ -117,10 +124,12 @@ def sincronizar_musicas():
         print(f"✓ Adicionada ao JSON: {caminho.name}")
 
     if adicionadas:
-        salvar_musicas_json(musicas)
         print(f"\n✓ {adicionadas} música(s) adicionada(s) ao JSON.")
     else:
         print("✓ Todas as músicas já estão cadastradas no JSON.")
+
+    # Salva sempre, para manter a ordem alfabética.
+    salvar_musicas_json(musicas)
 
     return True
 

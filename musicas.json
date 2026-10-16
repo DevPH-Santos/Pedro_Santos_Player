@@ -1,5 +1,10 @@
 [
   {
+    "name": "505",
+    "file": "505.mp3",
+    "album": "Artic Monkeys"
+  },
+  {
     "name": "Acenda o farol",
     "file": "Acenda o Farol.mp3",
     "album": "Desconhecido"
@@ -10,9 +15,24 @@
     "album": "Desconhecido"
   },
   {
-    "name": "Burguesinha",
-    "file": "Burguesinha.mp3",
-    "album": "Desconhecido"
+    "name": "ANAVITÓRIA, Lenine - Lisboa (visualizer)",
+    "file": "ANAVITÓRIA, Lenine - Lisboa (visualizer).mp3",
+    "album": "ANAVITÓRIA"
+  },
+  {
+    "name": "Away",
+    "file": "Away.mp3",
+    "album": "Vibes"
+  },
+  {
+    "name": "Beanie",
+    "file": "Beanie.mp3",
+    "album": "Chezile"
+  },
+  {
+    "name": "Bedroom - In My Head (Official Audio)",
+    "file": "Bedroom - In My Head (Official Audio).mp3",
+    "album": "Bedroom"
   },
   {
     "name": "Best Part",
@@ -20,14 +40,84 @@
     "album": "Daniel Caesar"
   },
   {
-    "name": "Superpowers",
-    "file": "Daniel Caesar - Superpowers (Official Audio).mp3",
-    "album": "Daniel Caesar"
+    "name": "Blue Hair",
+    "file": "Blue Hair.mp3",
+    "album": "Death of a Party Girl"
   },
   {
-    "name": "Orgânico Verão #1 - Dizeres",
-    "file": "Dizeres.mp3",
-    "album": "Lourena e Sant"
+    "name": "Burguesinha",
+    "file": "Burguesinha.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Can I Call You Tonight?",
+    "file": "Can I Call You Tonight？.mp3",
+    "album": "Can I Call You Tonight?"
+  },
+  {
+    "name": "Chamber Of Reflection",
+    "file": "Chamber Of Reflection.mp3",
+    "album": "Mac deMarco"
+  },
+  {
+    "name": "Chapéu de Palha - Bem",
+    "file": "Chapéu de Palha - Bem.mp3",
+    "album": "Chapéu de Palha"
+  },
+  {
+    "name": "Christmas Kids",
+    "file": "Christmas Kids.mp3",
+    "album": "I Can't Handle Change"
+  },
+  {
+    "name": "Cigarettes out the Window",
+    "file": "Cigarettes out the Window.mp3",
+    "album": "Who Really Cares"
+  },
+  {
+    "name": "Coração Radiante",
+    "file": "Grupo Revelação - Coração Radiante.mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "d4vd - Here With Me [Official Music Video]",
+    "file": "d4vd - Here With Me [Official Music Video].mp3",
+    "album": "d4vd"
+  },
+  {
+    "name": "Dancing in my room",
+    "file": "Dancing in my room.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Dark Red",
+    "file": "Dark Red.mp3",
+    "album": "Dark Red"
+  },
+  {
+    "name": "Deixa Acontecer",
+    "file": "Grupo Revelação - Deixa Acontecer (Ao Vivo).mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "Deixa Alagar",
+    "file": "Grupo Revelação - Deixa Alagar.mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "Don´t stop me now",
+    "file": "Don´t stop me now.mp3",
+    "album": "Queen"
+  },
+  {
+    "name": "Duvet",
+    "file": "Duvet.mp3",
+    "album": "Twilight"
+  },
+  {
+    "name": "EKKSTACY - i walk this earth all by myself (Official Visualizer)",
+    "file": "EKKSTACY - i walk this earth all by myself (Official Visualizer).mp3",
+    "album": "EKKSTACY"
   },
   {
     "name": "Eu Amo Você",
@@ -50,139 +140,44 @@
     "album": "Mac deMarco"
   },
   {
+    "name": "Frank Sinatra - Fly Me To The Moon (Audio) ft. Count Basie And His Orchestra",
+    "file": "Frank Sinatra - Fly Me To The Moon (Audio) ft. Count Basie And His Orchestra.mp3",
+    "album": "Frank Sinatra"
+  },
+  {
     "name": "Freaking Out The Neighborhood",
     "file": "Freaking Out The Neighborhood.mp3",
     "album": "Mac deMarco"
   },
   {
-    "name": "Coração Radiante",
-    "file": "Grupo Revelação - Coração Radiante.mp3",
-    "album": "Grupo Revelação"
+    "name": "Freaks",
+    "file": "Freaks.mp3",
+    "album": "Freaks"
   },
   {
-    "name": "Deixa Acontecer",
-    "file": "Grupo Revelação - Deixa Acontecer (Ao Vivo).mp3",
-    "album": "Grupo Revelação"
+    "name": "Friends",
+    "file": "Friends.mp3",
+    "album": "Vibes"
   },
   {
-    "name": "Deixa Alagar",
-    "file": "Grupo Revelação - Deixa Alagar.mp3",
-    "album": "Grupo Revelação"
+    "name": "Harvey",
+    "file": "Harvey.mp3",
+    "album": "Invitation to Her's"
   },
   {
-    "name": "Ó Queiroz",
-    "file": "Grupo Revelação - O Queiroz.mp3",
-    "album": "Grupo Revelação"
+    "name": "Her",
+    "file": "Her.mp3",
+    "album": "Her"
   },
   {
-    "name": "Love",
-    "file": "Keyshia Cole - Love (Audio).mp3",
-    "album": "Keyshia Cole"
+    "name": "Homage",
+    "file": "Homage.mp3",
+    "album": "Skiptracing"
   },
   {
-    "name": "Louco por você",
-    "file": "Louco por você.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Love Songs",
-    "file": "Love Songs (Bonus).mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Mina do Condomínio",
-    "file": "Mina do Condomínio.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "O Descobridor Dos Sete Mares",
-    "file": "O Descobridor Dos Sete Mares.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "O velho e a flor",
-    "file": "o velho e a flor – toquinho e vinícius de moraes.mp3",
-    "album": "Toquinho e Vinícius de Moraes"
-  },
-  {
-    "name": "Quem Não Quer Seu Eu",
-    "file": "Quem Não Quer Sou Eu.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Te Amar Demais",
-    "file": "Sodré - Te Amar Demais ｜ Letra da Música.mp3",
-    "album": "Sodré"
-  },
-  {
-    "name": "Sinceramente",
-    "file": "Sotam - Sinceramente.mp3",
-    "album": "Sotam"
-  },
-  {
-    "name": "Infrunami",
-    "file": "Steve Lacy - Infrunami.mp3",
-    "album": "Steve Lacy"
-  },
-  {
-    "name": "505",
-    "file": "505.mp3",
-    "album": "Artic Monkeys"
-  },
-  {
-    "name": "Beanie",
-    "file": "Beanie.mp3",
-    "album": "Chezile"
-  },
-  {
-    "name": "Chamber Of Reflection",
-    "file": "Chamber Of Reflection.mp3",
-    "album": "Mac deMarco"
-  },
-  {
-    "name": "Dancing in my room",
-    "file": "Dancing in my room.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Don´t stop me now",
-    "file": "Don´t stop me now.mp3",
-    "album": "Queen"
-  },
-  {
-    "name": "One",
-    "file": "One.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Untitled - Restless",
-    "file": "Untitled - Restless.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Who's Lovin' You",
-    "file": "Who's Lovin' You.mp3",
-    "album": "Desconhecido"
-  },
-  {
-    "name": "Joy Again - Looking Out For You",
-    "file": "Joy Again - Looking Out For You.mp3",
-    "album": "David Dean Burkhart"
-  },
-  {
-    "name": "Mac DeMarco // \"My Kind of Woman\" (OFFICIAL VIDEO)",
-    "file": "Mac DeMarco ⧸⧸ ＂My Kind of Woman＂ (OFFICIAL VIDEO).mp3",
-    "album": "CapturedTracks"
-  },
-  {
-    "name": "EKKSTACY - i walk this earth all by myself (Official Visualizer)",
-    "file": "EKKSTACY - i walk this earth all by myself (Official Visualizer).mp3",
-    "album": "EKKSTACY"
-  },
-  {
-    "name": "Frank Sinatra - Fly Me To The Moon (Audio) ft. Count Basie And His Orchestra",
-    "file": "Frank Sinatra - Fly Me To The Moon (Audio) ft. Count Basie And His Orchestra.mp3",
-    "album": "Frank Sinatra"
+    "name": "Home",
+    "file": "Home.mp3",
+    "album": "Vibes"
   },
   {
     "name": "Hotel Ugly - Shut Up My Mom's Calling",
@@ -190,18 +185,188 @@
     "album": "Røzco"
   },
   {
-    "name": "ANAVITÓRIA, Lenine - Lisboa (visualizer)",
-    "file": "ANAVITÓRIA, Lenine - Lisboa (visualizer).mp3",
-    "album": "ANAVITÓRIA"
+    "name": "I Can't Handle Change",
+    "file": "I Can't Handle Change.mp3",
+    "album": "I Can't Handle Change"
   },
   {
-    "name": "Chapéu de Palha - Bem",
-    "file": "Chapéu de Palha - Bem.mp3",
-    "album": "Chapéu de Palha"
+    "name": "Infrunami",
+    "file": "Steve Lacy - Infrunami.mp3",
+    "album": "Steve Lacy"
+  },
+  {
+    "name": "Joy Again - Looking Out For You",
+    "file": "Joy Again - Looking Out For You.mp3",
+    "album": "David Dean Burkhart"
+  },
+  {
+    "name": "Kids",
+    "file": "Kids.mp3",
+    "album": "Kids"
   },
   {
     "name": "Lil Peep - nuts (feat. rainy bear) (Official Audio)",
     "file": "Lil Peep - nuts (feat. rainy bear) (Official Audio).mp3",
     "album": "Lil Peep"
+  },
+  {
+    "name": "Louco por você",
+    "file": "Louco por você.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Love",
+    "file": "Keyshia Cole - Love (Audio).mp3",
+    "album": "Keyshia Cole"
+  },
+  {
+    "name": "Love Songs",
+    "file": "Love Songs (Bonus).mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Mac DeMarco // \"My Kind of Woman\" (OFFICIAL VIDEO)",
+    "file": "Mac DeMarco ⧸⧸ ＂My Kind of Woman＂ (OFFICIAL VIDEO).mp3",
+    "album": "CapturedTracks"
+  },
+  {
+    "name": "Mina do Condomínio",
+    "file": "Mina do Condomínio.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Money",
+    "file": "Money.mp3",
+    "album": "Portamento"
+  },
+  {
+    "name": "Mrs Magic",
+    "file": "Mrs Magic.mp3",
+    "album": "Mrs Magic"
+  },
+  {
+    "name": "No Surprises (Remastered)",
+    "file": "No Surprises (Remastered).mp3",
+    "album": "OK Computer OKNOTOK 1997 2017"
+  },
+  {
+    "name": "O Descobridor Dos Sete Mares",
+    "file": "O Descobridor Dos Sete Mares.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "O Queiroz",
+    "file": "Grupo Revelação - O Queiroz.mp3",
+    "album": "Grupo Revelação"
+  },
+  {
+    "name": "O velho e a flor",
+    "file": "o velho e a flor – toquinho e vinícius de moraes.mp3",
+    "album": "Toquinho e Vinícius de Moraes"
+  },
+  {
+    "name": "One",
+    "file": "One.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Orgânico Verão #1 - Dizeres",
+    "file": "Dizeres.mp3",
+    "album": "Lourena e Sant"
+  },
+  {
+    "name": "Quem Não Quer Seu Eu",
+    "file": "Quem Não Quer Sou Eu.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "Relax",
+    "file": "Relax.mp3",
+    "album": "Vibes"
+  },
+  {
+    "name": "rises the moon",
+    "file": "rises the moon.mp3",
+    "album": "recently"
+  },
+  {
+    "name": "Romantic Homicide",
+    "file": "Romantic Homicide.mp3",
+    "album": "i'm sick of your voice, sick of your face"
+  },
+  {
+    "name": "Sinceramente",
+    "file": "Sotam - Sinceramente.mp3",
+    "album": "Sotam"
+  },
+  {
+    "name": "Strawberry Guy -  Mrs Magic (Strings Version)",
+    "file": "Strawberry Guy -  Mrs Magic (Strings Version).mp3",
+    "album": "Strawberry Guy"
+  },
+  {
+    "name": "Superpowers",
+    "file": "Daniel Caesar - Superpowers (Official Audio).mp3",
+    "album": "Daniel Caesar"
+  },
+  {
+    "name": "Sweater Weather",
+    "file": "Sweater Weather.mp3",
+    "album": "I Love You."
+  },
+  {
+    "name": "Swing Lynn",
+    "file": "Swing Lynn.mp3",
+    "album": "I'm Sure"
+  },
+  {
+    "name": "Te Amar Demais",
+    "file": "Sodré - Te Amar Demais ｜ Letra da Música.mp3",
+    "album": "Sodré"
+  },
+  {
+    "name": "Tek It",
+    "file": "Tek It.mp3",
+    "album": "Running"
+  },
+  {
+    "name": "Telephones",
+    "file": "Telephones.mp3",
+    "album": "Changes"
+  },
+  {
+    "name": "The Rare Occasions - Notion",
+    "file": "The Rare Occasions - Notion.mp3",
+    "album": "Dol drums"
+  },
+  {
+    "name": "This Side of Paradise",
+    "file": "This Side of Paradise.mp3",
+    "album": "Color"
+  },
+  {
+    "name": "Untitled - Restless",
+    "file": "Untitled - Restless.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "we fell in love in october",
+    "file": "we fell in love in october.mp3",
+    "album": "we fell in love in october / forget her"
+  },
+  {
+    "name": "Who's Lovin' You",
+    "file": "Who's Lovin' You.mp3",
+    "album": "Desconhecido"
+  },
+  {
+    "name": "YKWIM?",
+    "file": "YKWIM？.mp3",
+    "album": "Bipolar"
+  },
+  {
+    "name": "Young",
+    "file": "Young.mp3",
+    "album": "Vibes"
   }
 ]
